@@ -1,0 +1,473 @@
+/* About page styles. Uses the tokens and animations from globals.css */
+.crumb {
+    display: flex;
+    gap: 8px;
+    color: var(--mut);
+    font-size: 14px;
+    margin-bottom: 18px
+}
+
+.crumb a:hover {
+    color: var(--red)
+}
+
+.phero {
+    position: relative;
+    overflow: hidden;
+    padding: 64px 0 48px
+}
+
+.phero .wrap {
+    position: relative
+}
+
+.phero:before {
+    content: '';
+    position: absolute;
+    width: 520px;
+    height: 520px;
+    border-radius: 50%;
+    background: radial-gradient(closest-side, var(--glow), transparent);
+    top: -200px;
+    inset-inline-end: -100px;
+    animation: drift 14s ease-in-out infinite alternate
+}
+
+.phero .crumb,
+.phero h1,
+.phero p {
+    animation: rise .9s cubic-bezier(.2, .7, .2, 1) both
+}
+
+.phero h1 {
+    animation-delay: .1s
+}
+
+.phero p {
+    animation-delay: .22s
+}
+
+.phero h1 {
+    font-size: clamp(36px, 5.5vw, 64px);
+    font-weight: 700;
+    max-width: 14ch
+}
+
+.phero h1 em {
+    font-style: normal;
+    color: var(--red);
+    background: linear-gradient(var(--red), var(--red)) 0 100%/0 4px no-repeat;
+    animation: ul 1s .6s cubic-bezier(.2, .7, .2, 1) forwards
+}
+
+[dir=rtl] .phero h1 em {
+    background-position: 100% 100%
+}
+
+.phero p {
+    font-size: 18px;
+    color: var(--mut);
+    max-width: 52ch;
+    margin: 20px 0 0
+}
+
+.phero .c1 {
+    top: 24px;
+    inset-inline-end: 16%
+}
+
+.phero .c2 {
+    top: 120px;
+    inset-inline-end: 5%
+}
+
+.phero .c3 {
+    top: -10px;
+    inset-inline-end: 3%;
+    bottom: auto
+}
+
+.ab2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 56px;
+    align-items: center
+}
+
+.ab2 .ph {
+    aspect-ratio: 4/3
+}
+
+.ab2 p {
+    color: var(--mut);
+    margin: 14px 0 0;
+    max-width: 54ch
+}
+
+.mv {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px
+}
+
+.vals {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px
+}
+
+.ac,
+.fc,
+.firm {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    transition: opacity .7s ease var(--d, 0s), transform .7s cubic-bezier(.2, .7, .2, 1) var(--d, 0s), box-shadow .3s, border-color .3s, background .4s
+}
+
+.ac {
+    padding: 32px
+}
+
+.vals .ac {
+    padding: 24px
+}
+
+.ac h3 {
+    margin: 14px 0 8px;
+    font-size: 22px
+}
+
+.vals .ac h3 {
+    font-size: 18px
+}
+
+.ac p {
+    color: var(--mut);
+    margin: 0
+}
+
+.ac.in:hover,
+.fc.in:hover,
+.firm.in:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 18px 40px var(--glow);
+    border-color: var(--red)
+}
+
+.ac:hover .ico,
+.fc:hover .ib .ico {
+    animation: draw .9s ease
+}
+
+.tl {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px
+}
+
+.tl>div {
+    position: relative;
+    padding-top: 24px
+}
+
+.tl>div:before,
+.tl>div:after {
+    content: '';
+    position: absolute;
+    top: 0;
+    inset-inline: 0;
+    height: 2px;
+    background: var(--line)
+}
+
+.tl>div:after {
+    background: var(--red);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 1s .3s
+}
+
+.tl>div.in:after {
+    transform: scaleX(1)
+}
+
+[dir=rtl] .tl>div:after {
+    transform-origin: right
+}
+
+.tl b {
+    display: block;
+    color: var(--red);
+    font-size: 22px
+}
+
+.tl p {
+    color: var(--mut);
+    margin: 4px 0 0;
+    font-size: 15px
+}
+
+.tl h3 {
+    font-size: 17px;
+    margin-top: 2px
+}
+
+.fnd {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px
+}
+
+.fc {
+    display: grid;
+    grid-template-columns: 210px 1fr;
+    overflow: hidden
+}
+
+.fc .pt {
+    position: relative;
+    overflow: hidden;
+    min-height: 280px;
+    display: flex;
+    align-items: flex-end;
+    padding: 10px;
+    color: var(--mut);
+    font-size: 12px;
+    background: repeating-linear-gradient(135deg, var(--ph) 0 14px, var(--ph2) 14px 15px)
+}
+
+.fc .pt span {
+    position: relative;
+    background: var(--card);
+    padding: 2px 8px;
+    border-radius: 99px
+}
+
+.fc:hover .big {
+    transform: scale(1.18) rotate(-6deg);
+    opacity: .24
+}
+
+.fc .bd {
+    padding: 28px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px
+}
+
+.fc h3 {
+    font-size: 22px
+}
+
+.fc .role {
+    color: var(--red);
+    font-weight: 600;
+    font-size: 14px
+}
+
+.fc .bio {
+    color: var(--mut);
+    margin: 6px 0 0
+}
+
+.qt {
+    margin-top: auto;
+    padding-top: 14px;
+    border-top: 1px solid var(--line);
+    color: var(--mut);
+    font-style: italic;
+    display: flex;
+    gap: 10px;
+    align-items: flex-start
+}
+
+.qt .ico {
+    color: var(--red);
+    flex: none
+}
+
+.firms {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px
+}
+
+.firm {
+    position: relative;
+    overflow: hidden;
+    padding: 32px
+}
+
+.firm:before {
+    content: '';
+    position: absolute;
+    inset-inline-end: -60px;
+    top: -60px;
+    width: 180px;
+    height: 180px;
+    border-radius: 50%;
+    background: radial-gradient(closest-side, var(--glow), transparent);
+    transition: transform .6s
+}
+
+.firm:hover:before {
+    transform: scale(1.7)
+}
+
+.firm .top {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 16px
+}
+
+.lg-ph {
+    width: 72px;
+    height: 72px;
+    flex: none;
+    border-radius: 16px;
+    border: 1.5px dashed var(--line);
+    display: grid;
+    place-items: center;
+    color: var(--mut);
+    font-size: 12px;
+    background: var(--cream)
+}
+
+.sep {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--red);
+    border: 1px solid var(--red);
+    border-radius: 99px;
+    padding: 1px 10px;
+    margin-bottom: 4px
+}
+
+.firm h3 {
+    font-size: 22px
+}
+
+.firm p {
+    position: relative;
+    color: var(--mut);
+    margin: 0 0 18px
+}
+
+.firm .go {
+    position: relative;
+    display: inline-flex;
+    gap: 8px;
+    align-items: center;
+    font-weight: 600;
+    color: var(--red)
+}
+
+.firm .go .ico {
+    width: 18px;
+    height: 18px;
+    transition: transform .3s
+}
+
+.firm:hover .go .ico {
+    transform: translateX(6px)
+}
+
+[dir=rtl] .firm .go .ico {
+    transform: scaleX(-1)
+}
+
+[dir=rtl] .firm:hover .go .ico {
+    transform: scaleX(-1) translateX(6px)
+}
+
+.cband {
+    background: var(--bur);
+    color: #fff;
+    border-radius: 16px;
+    padding: 48px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 24px;
+    flex-wrap: wrap
+}
+
+.cband p {
+    opacity: .85;
+    margin: 8px 0 0
+}
+
+.cband .acts {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap
+}
+
+.cband .btn-o {
+    border-color: #fff;
+    color: #fff
+}
+
+.cband .btn-o:hover {
+    background: #fff;
+    color: var(--bur)
+}
+
+@keyframes ul {
+    to {
+        background-size: 100% 4px
+    }
+}
+
+@media(max-width:900px) {
+
+    .ab2,
+    .mv,
+    .firms,
+    .fnd {
+        grid-template-columns: 1fr
+    }
+
+    .vals,
+    .tl {
+        grid-template-columns: repeat(2, 1fr)
+    }
+
+    .fc {
+        grid-template-columns: 1fr
+    }
+
+    .fc .pt {
+        min-height: 220px
+    }
+
+    .cband {
+        padding: 28px
+    }
+
+    .phero .chip {
+        display: none
+    }
+
+    .phero {
+        padding: 40px 0 32px
+    }
+}
+
+@media(max-width:520px) {
+
+    .vals,
+    .tl {
+        grid-template-columns: 1fr
+    }
+}
+
+@media(prefers-reduced-motion:reduce) {
+    .phero h1 em {
+        background-size: 100% 4px
+    }
+}

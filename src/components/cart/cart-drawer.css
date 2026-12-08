@@ -1,0 +1,80 @@
+/* Mini cart drawer styles. Loaded by CartDrawer so the drawer looks right on EVERY page (home, about, branches, careers...).
+   Only drawer rules are here; the full shop/cart styles still load on /shop pages. */
+/* from app/shop/shop.css */
+.art{position:absolute;inset:0;background:color-mix(in srgb,var(--c) 24%,var(--cream));overflow:hidden;transition:background .5s}
+.art i{position:absolute;border-radius:50%;background:color-mix(in srgb,var(--c) 58%,transparent);transition:transform .9s cubic-bezier(.2,.7,.2,1),background .5s}
+.art .big{opacity:.75;color:color-mix(in srgb,var(--c) 35%,var(--ink));stroke-width:1.2;width:42%;height:42%;z-index:1}
+.art[data-v='1'] .o1{transform:translate(40%,25%) scale(.8)}
+.art[data-v='1'] .o2{transform:translate(-120%,-60%) scale(1.5)}
+.art[data-v='2'] .o1{transform:translate(10%,60%) scale(1.3)}
+.art[data-v='2'] .o2{transform:translate(-30%,-140%)}
+.art[data-v='3'] .o1{transform:translate(70%,-10%) scale(.6)}
+.art[data-v='3'] .o2{transform:translate(-200%,-20%) scale(1.8)}
+.art[data-v] .big{transition:transform .8s}
+.art[data-v='1'] .big{transform:rotate(-12deg) scale(1.1)}
+.art[data-v='2'] .big{transform:rotate(10deg) scale(.9)}
+.art[data-v='3'] .big{transform:scale(1.3)}
+.qs{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--card)}
+.qs button{width:46px;height:46px;border:0;background:none;color:var(--ink);cursor:pointer;display:grid;place-items:center;transition:background .2s}
+.qs button:hover:not(:disabled){background:var(--glow)}
+.qs button:disabled{opacity:.35;cursor:default}
+.qs output{min-width:54px;text-align:center;font-weight:700;font-size:18px}
+.tick{display:inline-block;animation:tick .35s}
+@keyframes pop-in{from{opacity:0;transform:scale(.94) translateY(10px)}}
+@keyframes tick{40%{transform:translateY(-5px)}}
+/* from app/shop/cart.css */
+.cl{display:grid;grid-template-columns:116px 1fr;gap:16px;padding:14px;background:var(--card);border:1px solid var(--line);border-radius:16px;position:relative;overflow:hidden;animation:rise .5s both;transition:transform .35s,opacity .35s,max-height .35s,margin .35s,padding .35s,border-color .3s;max-height:300px}
+.cl:hover{border-color:var(--red)}
+.cl.rm{transform:translateX(calc(60px * var(--sx,1)));opacity:0;max-height:0;padding-block:0;margin-block:-7px;border-width:0}
+[dir=rtl] .cl.rm{--sx:-1}
+.clt{position:relative;aspect-ratio:1;border-radius:12px;overflow:hidden;display:block}
+.clt .art{border-radius:12px}
+.clb{display:flex;flex-direction:column;gap:5px;min-width:0}
+.cln{font-weight:600;line-height:1.35}
+.cln:hover{color:var(--red)}
+.clc{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--mut)}
+.clc i{width:12px;height:12px;border-radius:50%;background:var(--c);border:1px solid var(--line)}
+.clu{font-size:14px;color:var(--mut)}
+.clu em{font-style:normal;font-size:11px;margin-inline-start:8px;background:var(--glow);color:var(--red);border-radius:99px;padding:1px 8px;font-weight:600}
+.warn{font-size:13px;color:var(--red)}
+.clr{display:flex;align-items:center;gap:14px;margin-top:auto;padding-top:6px}
+.clp{margin-inline-start:auto;font-size:18px;color:var(--red)}
+.qs.sm button{width:36px;height:36px}
+.qs.sm output{min-width:40px;font-size:15px}
+.rmv{width:34px;height:34px;border-radius:50%;border:0;background:none;color:var(--mut);cursor:pointer;display:grid;place-items:center;transition:background .25s,color .25s,transform .35s}
+.rmv:hover{background:var(--glow);color:var(--red);transform:rotate(90deg)}
+.cl.na{opacity:.6}
+.cl.sm{grid-template-columns:76px 1fr;padding:10px;gap:12px}
+.cl.sm .clp{font-size:15px}
+.cl.sm .qs.sm button{width:30px;height:30px}
+.fbar p{margin:0 0 10px;font-size:14px}
+.trk{position:relative;height:8px;border-radius:99px;background:var(--line);margin-bottom:8px}
+.trk i{position:absolute;inset-block:0;inset-inline-start:0;border-radius:99px;background:var(--red);transition:width .8s cubic-bezier(.2,.7,.2,1)}
+.trk span{position:absolute;top:-15px;transform:translateX(-50%);color:var(--red);background:var(--card);border-radius:8px;padding:0 3px;transition:inset-inline-start .8s cubic-bezier(.2,.7,.2,1);display:grid}
+[dir=rtl] .trk span{transform:translateX(50%) scaleX(-1)}
+.trk span .ico{width:24px;height:24px}
+.fbar.done .trk span{animation:drive 1.4s ease-in-out infinite}
+.tots{display:grid;gap:10px}
+.tots>div{display:flex;justify-content:space-between;gap:12px}
+.tots span{color:var(--mut)}
+.tots .g b{color:#2e7d4f}
+.tots .gt{border-top:1px solid var(--line);padding-top:12px;font-size:20px}
+.tots .gt span{color:var(--ink);font-weight:600}
+.tots .gt b{color:var(--red);font-size:24px}
+.tots small{color:var(--mut)}
+.sv{font-style:normal;font-size:13px;color:var(--red);background:var(--glow);border-radius:99px;padding:3px 12px;width:fit-content}
+.cdr{position:fixed;inset:0;z-index:70;background:rgba(10,6,7,.5);opacity:0;visibility:hidden;backdrop-filter:blur(0);transition:opacity .4s,backdrop-filter .4s,visibility 0s .55s}
+.cdr.open{opacity:1;visibility:visible;backdrop-filter:blur(4px);transition:opacity .4s,backdrop-filter .4s,visibility 0s}
+.cdp{--dir:1;position:absolute;top:0;bottom:0;inset-inline-end:0;width:min(100%,420px);background:var(--white);display:flex;flex-direction:column;transform:translateX(calc(105% * var(--dir)));transition:transform .55s cubic-bezier(.77,0,.18,1);box-shadow:0 0 60px rgba(0,0,0,.35)}
+[dir=rtl] .cdp{--dir:-1}
+.cdr.open .cdp{transform:none}
+.cdh{display:flex;justify-content:space-between;align-items:center;padding:18px 20px;border-bottom:1px solid var(--line);font-size:18px}
+.cdh button{width:38px;height:38px;border:0;border-radius:50%;background:none;color:var(--ink);cursor:pointer;display:grid;place-items:center;transition:transform .35s,background .25s}
+.cdh button:hover{background:var(--glow);transform:rotate(90deg)}
+.cdb{flex:1;overflow:auto;padding:16px 20px;display:grid;gap:12px;align-content:start}
+.cde{text-align:center;padding:48px 0;color:var(--mut)}
+.cde .ico{width:40px;height:40px;color:var(--red)}
+.cdf{padding:16px 20px calc(16px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line);display:grid;gap:14px;background:var(--card)}
+@media(max-width:900px){.cl{grid-template-columns:92px 1fr}}
+@media(max-width:520px){.cl{grid-template-columns:76px 1fr}
+.clr{flex-wrap:wrap}}
